@@ -8,7 +8,7 @@
 > ```
 > make menuconfig
 > ```
-> 注意一定要打开DEBUG_CONFIG_INFO开关，否则编出来的内核没有调试信息。
+> 注意一定要打开DEBUG_CONFIG_INFO开关，否则编出来的内核没有调试信息。  
 > ![内核编译选项](https://raw.githubusercontent.com/wiki/xiayushidai/blog/kernel/kernel_config.png)  
 >   
 > **c.编译**
@@ -39,6 +39,8 @@
 > sudo make install
 > ```
 > 在执行过程中，可能会遇到报错，缺少某个包，通过dpkg search和apt install命令查找和下载软件包
+> 执行完make install后，在terminal输入qemu，能通过tab键补全，说明qemu安装成功。  
+>  ![tab 补全qemu命令](https://raw.githubusercontent.com/wiki/xiayushidai/blog/kernel/qemu.png)
 >  
 ### 3.下载gdb。
 > 这个比较容易，可以直接下载
@@ -49,6 +51,9 @@
   
 ### 4.通过busybox建立最小文件系统
 > 这个篇幅有点长，已经放到单独的文章中介绍。[制作简单文件系统](https://github.com/xiayushidai/blog/wiki/%E5%88%B6%E4%BD%9C%E7%AE%80%E5%8D%95%E7%9A%84%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F)
+
+截止到现在，所有的准备工作已经完成。
+***
 
 
 
