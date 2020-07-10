@@ -86,6 +86,6 @@
 > ```
 > ![gdb](https://raw.githubusercontent.com/wiki/xiayushidai/blog/kernel/gdb.png)  
 
-
-
+这时发现内核代码已经断在了start_kernel处。
+大功告成。
 
