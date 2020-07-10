@@ -29,13 +29,12 @@
 ```
 make[2]: *** No rule to make target 'debian/certs/benh@debian.org.cert.pem', needed by 'certs/x509_certificate_list'。 停止。
 ```
-> 1.打开.config文件
+> 1.打开.config文件  
 > 2.将下面三个CONFIG注释掉
 > ```
 > # CONFIG_MODULE_SIG_ALL is not set
 > #CONFIG_MODULE_SIG_KEY="certs/signing_key.pem"
 > #CONFIG_SYSTEM_TRUSTED_KEYS=""
 ```
-
 
 持续更新...
