@@ -40,3 +40,19 @@
 > Before reporting problems, check http://wiki.x.org
 > to make sure that you have the latest version.
 > ```
+
+***
+### 二.运行自己编译的Xorg
+1.备份系统的Xorg
+```
+cp /usr/lib/xorg/Xorg  /usr/lib/xorg/Xorg.bk
+```
+2.建立软连接，因为自己编译的Xorg会去/usr/local下面寻找配置文件和设备驱动。
+```
+sudo ln -svf  /usr/lib/xorg  /usr/local/lib/xorg
+sudo ln -svf /usr/bin/xkb* /usr/local/bin/
+sudo mkdir -p /usr/local/var/log
+sudo chmod 777 /usr/local/var/log   //存储Xorg.log的地方，如果没有该路径，Xorg执行失败
+```
+以上的路径应该是Xorg根据环境变量和代码中的配置确定的,具体没有深究。
+
