@@ -55,5 +55,37 @@
 截止到现在，所有的准备工作已经完成。
 ***
 
+### 5.qemu+gdb调试内核  
+> 在之前的四个步骤中，已经准备好了全部的工具，下面就可以使用QEMU+GDB进行内核调试了。  
+>    
+> **运行如下命令：**  
+> ```
+> qemu-system-x86_64 -kernel /home/work/linux-4.19.1/arch/x86/boot/bzImage -initrd /home/work/initramfs.img -smp 2  -S -s -append nokaslr   //换成自己的路径
+> ```
+> 一定要添加-S -S -append nokaslr
+> 参数介绍  
+> ```
+>-kernel 是指定一个大内核文件，当仁不让的是bzImage。
+>-initrd 是指定一个 initrd.img文件，这个文件就是我们使用busybox生成的initramfs.img。
+>-smp 可以从名字猜想，它是给qemu指定几个处理器，或者是几个线程<嗯，大概意思就thread吧>。
+>-gdb则是启动qemu的内嵌gdbserver，监听的是本地tcp端口1234—如果这样写： -gdb tcp:192.168.1.100:1234 ，似乎也是没问题的。
+>-S 就是挂起gdbserver，让gdb remote connect it
+>-s 默认使用1234端口进行远程调试，和-gdb tcp::1234类似。
+>-m 2048 指定内存大小为2048M
+> ```
+> 执行命令后，启动qemu终端，如下所示：  
+> ![qemu终端](https://raw.githubusercontent.com/wiki/xiayushidai/blog/kernel/terminal.png)  
+> qemu终端卡住，等待程序运行。  
+>    
+> **此时打开另外一个终端，执行**
+> ```
+> gdb /home/work/linux-4.19.1/vmlinux   //启动调试
+> target remote:1234                    //默认端口1234,进行远程连接
+> b start_kernel                        //内核中C语言入口
+> c                                     //执行c后，上面qemu程序运行
+> ```
+> ![gdb](https://raw.githubusercontent.com/wiki/xiayushidai/blog/kernel/gdb.png)  
+
+
 
 
