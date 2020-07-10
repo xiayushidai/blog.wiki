@@ -68,8 +68,8 @@ sudo init 5
 ***
 
 ### 三.文件路径
-默认路径如下
-日志路径：/var/log/Xorg.0.log
-配置文件：/etc/X11/xorg.conf.g和/usr/share/X11/xorg.conf.d
-驱动模块：/usr/lib/xorg/module/drivers
+> 默认路径如下  
+> 日志路径：/var/log/Xorg.0.log  
+> 配置文件：/etc/X11/xorg.conf.d和/usr/share/X11/xorg.conf.d  
+> 驱动模块：/usr/lib/xorg/module/drivers  
 
