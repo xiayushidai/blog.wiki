@@ -53,6 +53,15 @@ sudo ln -svf  /usr/lib/xorg  /usr/local/lib/xorg
 sudo ln -svf /usr/bin/xkb* /usr/local/bin/
 sudo mkdir -p /usr/local/var/log
 sudo chmod 777 /usr/local/var/log   //存储Xorg.log的地方，如果没有该路径，Xorg执行失败
+sudo cp -ar /usr/share/X11/ /usr/local/share/    //配置文件所在路径，如果不执行，lightdm-deepin-greeter启动后，鼠标键盘不起作用，因为没有加载libinput_drv.so的驱动程序
 ```
-以上的路径应该是Xorg根据环境变量和代码中的配置确定的,具体没有深究。
+3.替换Xorg
+```
+sudo init 3
+cp ./hw/xfree86/Xorg /usr/lib/xorg/Xorg
+sudo init 5
+```
+
+因为Xorg是X11协议中的服务进程，用gdb调试不太方便，很可能造成，桌面环境崩溃，  
+可以按照如上方法在Xorg中加入log，进行调试。
 
