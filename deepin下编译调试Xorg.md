@@ -62,6 +62,14 @@ cp ./hw/xfree86/Xorg /usr/lib/xorg/Xorg
 sudo init 5
 ```
 
-因为Xorg是X11协议中的服务进程，用gdb调试不太方便，很可能造成，桌面环境崩溃，  
-可以按照如上方法在Xorg中加入log，进行调试。
+因为Xorg是X11协议中的服务进程，用gdb调试不太方便，很可能造成桌面环境崩溃，  
+可以按照如上方法在Xorg中加入log，编译执行进行调试。
+
+***
+
+### 三.文件路径
+默认路径如下
+日志路径：/var/log/Xorg.0.log
+配置文件：/etc/X11/xorg.conf.g和/usr/share/X11/xorg.conf.d
+驱动模块：/usr/lib/xorg/module/drivers
 
